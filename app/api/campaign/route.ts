@@ -32,12 +32,15 @@ async function givebutter<T>(url: string, apiKey: string): Promise<T> {
 
 async function loadStats(apiKey: string): Promise<CampaignStats> {
   const base = (process.env.GIVEBUTTER_API_BASE ?? "https://api.givebutter.com").replace(/\/$/, "");
-  const campaign = await givebutter<GivebutterCampaign>(`${base}/v1/campaigns/${givebutterCampaignId}`, apiKey);
+  const url = `${base}/v1/campaigns/${givebutterCampaignId}`;
+  const [campaign, firstPage] = await Promise.all([
+    givebutter<GivebutterCampaign>(url, apiKey),
+    givebutter<MemberPage>(`${url}/members`, apiKey),
+  ]);
 
   const members: LiveMember[] = [];
-  let next: string | null | undefined = `${base}/v1/campaigns/${givebutterCampaignId}/members`;
-  for (let page = 0; next && page < 20; page += 1) {
-    const result: MemberPage = await givebutter<MemberPage>(next, apiKey);
+  let result = firstPage;
+  for (let page = 1; ; page += 1) {
     for (const member of result.data ?? []) {
       members.push({
         id: String(member.id),
@@ -50,7 +53,9 @@ async function loadStats(apiKey: string): Promise<CampaignStats> {
         url: member.url || givingUrl,
       });
     }
-    next = result.links?.next;
+    const next = result.links?.next;
+    if (!next || page >= 20) break;
+    result = await givebutter<MemberPage>(next, apiKey);
   }
 
   members.sort((a, b) => b.raised - a.raised || b.donors - a.donors);

@@ -1,26 +1,29 @@
 @font-face {
   font-family: "DM Sans";
-  src: url("/fonts/dmsans.ttf") format("truetype");
+  src: url("/fonts/dmsans.woff2") format("woff2");
   font-weight: 100 1000;
   font-display: swap;
 }
 @font-face {
   font-family: "Space Grotesk";
-  src: url("/fonts/spacegrotesk.ttf") format("truetype");
+  src: url("/fonts/spacegrotesk.woff2") format("woff2");
   font-weight: 300 700;
   font-display: swap;
 }
 
 .expedition {
   --night: #071923;
-  --ice: #8de9f7;
+  --eden: #ff6c2b;
+  --apricot: #ffb775;
+  --sunrise: linear-gradient(110deg, #ffc276, var(--eden) 80%);
+  --sunset-glow: radial-gradient(ellipse at 100% 0%, #ff6c2b59, transparent 60%);
   --panel: #0f2936;
   --pad: 5.4vw;
   --sans: "DM Sans", Arial, sans-serif;
   --display: var(--heading);
   --obsidian: var(--night);
-  --orange: var(--ice);
-  --lime: var(--ice);
+  --orange: var(--apricot);
+  --lime: var(--apricot);
   --blue: #9ac9dd;
   --white: #f4fafc;
   --glacier: #102b39;
@@ -34,12 +37,15 @@
 }
 .expedition :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .expedition button { cursor: pointer; }
-.exp-hero {
+#top .exp-hero {
   background:
-    linear-gradient(90deg, #061924e0, transparent 70%),
-    linear-gradient(#07192391, transparent 45%, var(--night)),
-    url("/climb-kili-hero.png") center / cover;
+    linear-gradient(180deg, #071923bb, transparent 34%, #07192349 61%, var(--night)),
+    linear-gradient(100deg, #051925f5 2%, #0c2131bc 30%, transparent 69%),
+    radial-gradient(ellipse at 81% 40%, #ff6c2b99, #ff803d47 31%, transparent 64%),
+    url("/kilimanjaro-sunrise.webp") center / cover;
 }
+#top .exp-hero .exp-label, #top .exp-hero .exp-location { color: #ffdbb3; }
+#top .exp-hero .exp-label::before { background: var(--eden); box-shadow: 0 0 0 5px #ff6c2b33; }
 .exp-hero .site-header, .exp-footer {
   display: flex;
   justify-content: space-between;
@@ -55,7 +61,7 @@
   text-transform: none;
   letter-spacing: normal;
 }
-.exp-hero .desktop-nav a::after { background: var(--ice); }
+.exp-hero .desktop-nav a::after { background: var(--sunrise); }
 .exp-button, .exp-hero .support-chip {
   display: inline-flex;
   align-items: center;
@@ -66,7 +72,7 @@
   padding: 0 30px;
   border: 0;
   border-radius: 7px;
-  background: var(--ice);
+  background: var(--sunrise);
   color: var(--night);
   font: 750 17px/1.2 var(--sans);
   letter-spacing: normal;
@@ -74,10 +80,10 @@
 }
 .exp-hero .support-chip { min-height: 45px; padding: 0 25px; font-size: 15px; }
 .exp-button span, .exp-hero .support-chip span { font: 24px/1 Arial; color: inherit; margin: 0; }
-.exp-button:hover, .exp-hero .support-chip:hover { background: white; }
+.exp-button:hover, .exp-hero .support-chip:hover { background: #ffbb80; }
 .exp-intro { padding: 110px var(--pad) 100px; position: relative; }
 .exp-label, .exp-location {
-  color: var(--ice);
+  color: var(--apricot);
   text-transform: uppercase;
   font: 14px/1.4 "Courier New", monospace;
   letter-spacing: .08em;
@@ -88,9 +94,9 @@
   width: 8px;
   height: 8px;
   margin: 0 12px 1px 4px;
-  background: var(--ice);
+  background: var(--sunrise);
   border-radius: 50%;
-  box-shadow: 0 0 0 5px #8de9f724;
+  box-shadow: 0 0 0 5px #ff6c2b33;
 }
 .exp-location { position: absolute; top: 42px; right: var(--pad); font-size: 12px; }
 .exp-intro h1 {
@@ -101,7 +107,7 @@
 .exp-description { max-width: min(450px, 42vw); font-size: 20px; }
 .exp-actions { display: flex; gap: 28px; align-items: center; margin-top: 32px; }
 .exp-link { display: inline-block; border-bottom: 1px solid; padding-bottom: 3px; }
-.exp-link:hover, .exp-person:hover, .exp-footer a:hover, .exp-faces:hover { color: var(--ice); }
+.exp-link:hover, .exp-person:hover, .exp-footer a:hover, .exp-faces:hover { color: var(--apricot); }
 .exp-profile { position: absolute; width: 49%; right: 4%; bottom: 10%; font-family: var(--heading); }
 .exp-facts, .exp-row, .exp-faces, .exp-person h3 {
   display: flex;
@@ -128,12 +134,12 @@
   margin-top: 16px;
   border-radius: 8px;
   background: #304854;
-  accent-color: var(--ice);
+  accent-color: var(--apricot);
 }
 .exp-progress progress::-webkit-progress-bar { background: transparent; }
-.exp-progress progress::-webkit-progress-value { background: var(--ice); border-radius: 8px; }
-.exp-progress progress::-moz-progress-bar { background: var(--ice); border-radius: 8px; }
-.exp-initials { display: grid; place-items: center; background: #274958; color: var(--ice); font: 600 1em var(--heading); }
+.exp-progress progress::-webkit-progress-value { background: var(--sunrise); border-radius: 8px; }
+.exp-progress progress::-moz-progress-bar { background: var(--sunrise); border-radius: 8px; }
+.exp-initials { display: grid; place-items: center; background: #274958; color: var(--apricot); font: 600 1em var(--heading); }
 .exp-faces :is(img, .exp-initials) { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--night); margin-left: -9px; }
 .exp-faces span:last-child { margin-left: 18px; }
 .exp-story, .exp-team, .exp-closing { padding: 84px var(--pad); }
@@ -155,10 +161,10 @@
 .exp-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
 .exp-person :is(img, .exp-initials) { height: clamp(250px, 26.4vw, 440px); object-position: 50% 38%; }
 .exp-person h3 { font: 600 clamp(22px, 2.1vw, 32px)/1.2 var(--heading); letter-spacing: -.045em; margin-top: 16px; }
-.exp-person span, .exp-person p { color: var(--ice); }
+.exp-person span, .exp-person p { color: var(--apricot); }
 .exp-person p { margin: 6px 0 0; font-size: 16px; }
 .exp-person .exp-initials { font-size: clamp(24px, 5vw, 72px); }
-.exp-closing { text-align: center; background: var(--panel); }
+.exp-closing { text-align: center; background: var(--sunset-glow), var(--panel); }
 .exp-closing p { margin: 26px auto; max-width: 650px; }
 .exp-footer { font-size: 14px; }
 .exp-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(12px, 1.6vw, 26px); font-weight: 600; }
@@ -167,7 +173,7 @@
 .exp-tools > section:not(:target) { display: none; }
 .exp-tools > section:target { position: relative; }
 .expedition .mobile-give {
-  --orange: var(--ice);
+  --orange: var(--apricot);
   background: var(--panel);
   border-radius: 10px;
 }
@@ -177,11 +183,11 @@
 .exp-hero .mobile-menu { overflow: auto; align-content: safe center; }
 .exp-tools .section-index { display: none; }
 .expedition .mobile-give button, .expedition .donation-submit, .exp-hero .mobile-menu button {
-  background: var(--ice);
+  background: var(--sunrise);
   color: var(--night);
   border-radius: 7px;
 }
-.exp-hero .mobile-menu { background: var(--night); color: white; --orange: var(--ice); }
+.exp-hero .mobile-menu { background: var(--night); color: white; --orange: var(--apricot); }
 
 @media (max-width: 960px) {
   .exp-faces, .exp-location { display: none; }
@@ -193,7 +199,14 @@
 }
 @media (max-width: 760px) {
   .expedition { --pad: 22px; font-size: 16px; }
-  .exp-hero { background-image: linear-gradient(#07192374, #07192333 43%, var(--night)), url("/climb-kili-hero.png"); background-position: 66% center; }
+  #top .exp-hero {
+    background-image:
+      linear-gradient(180deg, #071923ae, transparent 29%, #07192396 56%, var(--night)),
+      linear-gradient(104deg, #071923aa, transparent 76%),
+      radial-gradient(ellipse at 97% 35%, #ff6c2bb3, #ff803d55 29%, transparent 65%),
+      url("/kilimanjaro-sunrise.webp");
+    background-position: 66% center;
+  }
   .exp-hero .site-header { height: 70px; }
   .exp-hero .mark__logo, .exp-footer img { width: 92px; }
   .exp-intro { padding: 50px var(--pad) 16px; background: linear-gradient(#07192330, #07192340, transparent); }
@@ -225,7 +238,7 @@
 
 /* Shared campaign surfaces and typography */
 .exp-tools > section, .route-site .route-section, .expedition .donation-drawer {
-  background: var(--night);
+  background: radial-gradient(ellipse 78% 480px at 96% 0%, #ff6c2b50, transparent 78%), var(--night);
   color: var(--white);
   color-scheme: dark;
 }
@@ -244,7 +257,7 @@
 }
 .expedition .donation-drawer h2 { font-size: clamp(34px, 4vw, 48px); }
 .expedition :is(.eyebrow, .section-index) {
-  color: var(--ice);
+  color: var(--apricot);
   font: 500 13px/1.5 "Courier New", monospace;
   letter-spacing: .07em;
 }
@@ -258,14 +271,14 @@
 }
 .expedition .button--orange, .expedition .button--dark,
 .expedition .climber-card__view {
-  background: var(--ice);
+  background: var(--sunrise);
   color: var(--night);
-  border-color: var(--ice);
+  border-color: var(--apricot);
 }
 .expedition :is(.button--orange, .button--dark, .climber-card__view) span { color: inherit; }
 .expedition .button--outline { color: var(--white); border-color: var(--line); }
 .expedition :is(.button, .climber-card__view):hover { color: var(--night); background: white; }
-.expedition :is(.button, .climber-card__view):focus-visible { outline: 3px solid var(--ice); }
+.expedition :is(.button, .climber-card__view):focus-visible { outline: 3px solid var(--apricot); }
 .expedition :is(input:not([type="range"]), textarea, select) { min-width: 0; border-radius: 7px; }
 .expedition :is(.partner-form, .studio) input { background: var(--night); color: var(--white); }
 .expedition :is(.partner-form, .studio) input::placeholder { color: var(--grey); }
@@ -295,8 +308,8 @@
 }
 .exp-tools :is(.studio__controls, .studio__step, .studio__field, .studio__join form, .partner-form, .partner-form label, .gift__controls, .gift__result) { min-width: 0; }
 .exp-tools .studio { overflow: hidden; }
-.exp-tools .studio__stage { background: radial-gradient(ellipse at center, #1b4c61, var(--night)); }
-.exp-tools .studio__step legend span { background: var(--ice); color: var(--night); }
+.exp-tools .studio__stage { background: var(--sunset-glow), var(--night); }
+.exp-tools .studio__step legend span { background: var(--sunrise); color: var(--night); }
 .exp-tools :is(.studio__move, .studio__chips button, .partner-form__tiers button, .gift__presets button, .gift__mode button) {
   background: var(--night);
   color: var(--white);
@@ -307,14 +320,15 @@
 .exp-tools .studio__move strong { font: 600 clamp(28px, 3vw, 48px)/1 var(--heading); }
 .exp-tools .studio__move i { top: 10px; right: 10px; }
 .exp-tools :is(.studio__move, .studio__chips button, .partner-form__tiers button, .gift__presets button, .gift__mode button).active {
-  background: var(--ice);
-  border-color: var(--ice);
+  background: var(--sunrise);
+  border-color: var(--apricot);
   color: var(--night);
 }
-.exp-tools .studio__move:hover, .exp-tools .partner-tier:hover { border-color: var(--ice); }
-.exp-tools .studio__per b, .exp-tools .team__footer button { color: var(--ice); }
+.exp-tools .studio__move:hover, .exp-tools .partner-tier:hover { border-color: var(--apricot); }
+.exp-tools .studio__per b, .exp-tools .team__footer button { color: var(--apricot); }
 .exp-tools :is(.studio__field small, .partner-form label span, .studio__caption) { font-size: 11px; color: var(--grey); }
 .exp-tools .share-card {
+  background: var(--sunset-glow), var(--night);
   container-type: inline-size;
   border-radius: 10px;
   transform: none;
@@ -326,11 +340,11 @@
 .exp-tools .share-card__cta { font-size: 4cqi; letter-spacing: 0; padding: 10px 5px; text-align: center; }
 .exp-tools .partner-tiers { gap: 12px; border: none; }
 .exp-tools .partner-tier h3 { font-size: clamp(20px, 2.4vw, 36px); overflow-wrap: anywhere; }
-.exp-tools .partner-tier.active { border-color: var(--ice); background: #19465a; }
+.exp-tools .partner-tier.active { border-color: var(--apricot); background: var(--sunset-glow), #27303a; }
 .exp-tools .partner-tier small { font-size: 12px; }
 .exp-tools .climber-card { overflow: hidden; }
 .exp-tools .climber-card__visual > b { font-size: clamp(22px, 2vw, 32px); line-height: 1.04; text-transform: none; }
-.exp-tools .climber-card__share { border-radius: 7px; color: var(--ice); }
+.exp-tools .climber-card__share { border-radius: 7px; color: var(--apricot); }
 .exp-tools .climber-card__share:hover { background: var(--night); }
 .exp-tools .climber-card__metrics b.is-pending { color: var(--grey); }
 .exp-tools .climber-card__progress::before { background: var(--line); }
@@ -349,9 +363,22 @@
 .route-site .section-index { position: static; margin-bottom: 24px; }
 .route-site .route-hero { min-height: 600px; padding-block: 90px 120px; }
 .route-site .route-hero--impact {
-  background-image: linear-gradient(90deg, #071923f5, #07192391), url("/images/eden-homes-aerial.jpg");
+  background-image: linear-gradient(90deg, #071923f5, #07192355),
+    radial-gradient(ellipse at 90% 32%, #ff6c2bb0, transparent 65%),
+    url("/images/eden-homes-aerial.webp");
 }
-.route-site .route-hero--apparel { background: var(--night); }
+.route-site .route-hero--apparel, .route-site .athlete-hero { background: var(--sunset-glow), var(--night); }
+.route-site .route-hero--apparel .button { align-self: flex-start; }
+.route-site .apparel-figure::after, .route-site .athlete-hero__portrait::before {
+  background: linear-gradient(165deg, transparent 45%, #ff6c2b38 70%, #071923a1);
+}
+.route-site .route-cta {
+  background-image: linear-gradient(#0719237a, #071923ce), var(--sunset-glow), url("/images/climb-kili-sunrise.webp");
+}
+.exp-tools .share-card__cta, .expedition .live-total__bar i,
+.exp-tools .climber-card__progress i, .exp-tools .climber-card__rank { background: var(--sunrise); }
+.exp-tools .kili__travelled { filter: drop-shadow(0 0 8px #ff6c2b80); }
+.exp-tools .kili__zone-tag[data-zone] { background: var(--sunrise); }
 .route-site .route-hero h1 { font-size: clamp(50px, 7vw, 112px); max-width: 11ch; }
 .route-site .route-hero > p:not(.eyebrow) { color: var(--white); max-width: min(45vw, 540px); font-size: 18px; }
 .route-site .route-hero__meta { font-size: 11px; }

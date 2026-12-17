@@ -47,6 +47,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/spacegrotesk.woff2" crossOrigin="anonymous" />
+        <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans.woff2" crossOrigin="anonymous" />
+      </head>
       <body>
         {children}
         <Script src="https://widgets.givebutter.com/latest.umd.cjs?acct=226906&p=other" strategy="lazyOnload" />

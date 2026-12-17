@@ -14,7 +14,7 @@ export default function ApparelPage() {
     <RouteShell>
       <header className="route-hero route-hero--apparel">
         <div className="apparel-figure">
-          <Image className="apparel-figure__image" src="/images/hiking-boots.png" alt="Expedition hiking boots with mountains behind them" fill priority sizes="(max-width: 760px) 72vw, 52vw" />
+          <Image className="apparel-figure__image" src="/images/hiking-boots.webp" alt="Expedition hiking boots with mountains behind them" fill priority sizes="(max-width: 760px) 72vw, 52vw" />
           <span>5895</span>
           <small>EXPEDITION FIELD GEAR</small>
         </div>

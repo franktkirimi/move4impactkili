@@ -40,6 +40,11 @@ async function drawShareCard(movement: Movement, name: string, target: number): 
 
   ctx.fillStyle = "#071923";
   ctx.fillRect(0, 0, 1080, 1350);
+  const glow = ctx.createRadialGradient(1080, 0, 0, 1080, 0, 900);
+  glow.addColorStop(0, "#ff6c2b59");
+  glow.addColorStop(1, "#ff6c2b00");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.strokeStyle = "rgba(128,169,191,.22)";
   ctx.lineWidth = 2;
   for (let radius = 60; radius < 1100; radius += 46) {
@@ -52,7 +57,7 @@ async function drawShareCard(movement: Movement, name: string, target: number): 
   ctx.font = `700 26px ${fontStack}`;
   ctx.fillText("CLIMB KILI · 14 FEB 2028", logo ? 350 : 80, 126);
 
-  ctx.fillStyle = "#8de9f7";
+  ctx.fillStyle = "#ffb775";
   ctx.font = `700 ${movement.distance >= 1000 ? 300 : 380}px ${fontStack}`;
   ctx.fillText(movement.distance.toLocaleString("en-US"), 64, 620, 920);
   ctx.fillStyle = "#fffdf7";
@@ -61,7 +66,7 @@ async function drawShareCard(movement: Movement, name: string, target: number): 
 
   ctx.font = `700 64px ${fontStack}`;
   ctx.fillText(`${(name || "MY").toUpperCase()}${name ? "’S" : ""} MOUNTAIN.`, 80, 900, 920);
-  ctx.fillStyle = "#8de9f7";
+  ctx.fillStyle = "#ffb775";
   ctx.fillText("OUR MOVEMENT.", 80, 970, 920);
 
   ctx.fillStyle = "rgba(255,253,247,.7)";
@@ -69,7 +74,10 @@ async function drawShareCard(movement: Movement, name: string, target: number): 
   if (target > 0) ctx.fillText(`Raising US$${target.toLocaleString("en-US")} toward 12 family-style homes in Zimbabwe.`, 80, 1060, 920);
   else ctx.fillText("Moving for 12 family-style homes in Zimbabwe.", 80, 1060, 920);
 
-  ctx.fillStyle = "#8de9f7";
+  const sunrise = ctx.createLinearGradient(80, 1170, 1000, 1270);
+  sunrise.addColorStop(0, "#ffc276");
+  sunrise.addColorStop(0.8, "#ff6c2b");
+  ctx.fillStyle = sunrise;
   ctx.fillRect(80, 1170, 920, 100);
   ctx.fillStyle = "#071923";
   ctx.font = `700 40px ${fontStack}`;

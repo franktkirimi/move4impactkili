@@ -30,18 +30,23 @@ function ElevationPreview() {
   return (
     <svg className="exp-profile" viewBox="0 0 630 340" fill="none" role="img" aria-label="Illustrated ascent through forest and alpine desert to the 5,895 metre summit">
       <defs>
+        <linearGradient id="sunrise-line">
+          <stop stopColor="#a1f4ff" />
+          <stop offset=".55" stopColor="#ffdcac" />
+          <stop offset="1" stopColor="#ff853e" />
+        </linearGradient>
         <linearGradient id="sky" x2="0" y2="1">
-          <stop stopColor="#92e8fa" stopOpacity=".34" />
+          <stop stopColor="#ff914a" stopOpacity=".4" />
           <stop offset="1" stopColor="#92e8fa" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path d="M20 279 H605 M20 210 H605 M20 140 H605 M20 70 H605" stroke="white" opacity=".27" strokeDasharray="3 6" />
       <path d={profile + "V310H20Z"} fill="url(#sky)" />
-      <path d={profile} stroke="#a1f4ff" strokeWidth="3" />
+      <path d={profile} stroke="url(#sunrise-line)" strokeWidth="3" />
       {[[20, 275], [188, 197], [348, 133], [487, 45]].map(([x, y]) => (
         <g key={x}>
-          <circle cx={x} cy={y} r="12" fill="#8de9f730" />
-          <circle cx={x} cy={y} r="5" fill="#baffff" />
+          <circle cx={x} cy={y} r="12" fill="#ffae603d" />
+          <circle cx={x} cy={y} r="5" fill="#ffe6bf" />
         </g>
       ))}
       <g fill="white" fontSize="22" fontWeight="600" textAnchor="middle">
@@ -108,7 +113,7 @@ export default function HomeExperience() {
       <FundraisingProgress stats={stats} />
 
       <section className="exp-story" id="why">
-        <Image src="/images/eden-homes-aerial.jpg" alt="Eden campus in Zimbabwe" width={640} height={436} sizes="(max-width: 760px) 100vw, 48vw" />
+        <Image src="/images/eden-homes-aerial.webp" alt="Eden campus in Zimbabwe" width={640} height={436} sizes="(max-width: 760px) 100vw, 48vw" />
         <div>
           <p className="exp-label">Eden Ministries · Zimbabwe</p>
           <h2>Where the climb leads.</h2>

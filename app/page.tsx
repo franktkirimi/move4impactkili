@@ -6,5 +6,11 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomeExperience />;
+  return (
+    <>
+      <link rel="preload" as="image" href="/kilimanjaro-sunrise.webp" fetchPriority="high" />
+      <link rel="preload" as="fetch" href="/api/campaign" crossOrigin="anonymous" />
+      <HomeExperience />
+    </>
+  );
 }
