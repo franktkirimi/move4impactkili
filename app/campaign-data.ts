@@ -159,8 +159,8 @@ export const altitudeStages = [
   ["5,895 m", "The summit"],
 ] as const;
 
-/** Verified Givebutter campaign for Move4Impact · Kilimanjaro 2027 (Eden Ministries Inc). */
+/** The 2028 campaign retains its original Givebutter URL. */
 export const givingUrl = "https://givebutter.com/kilimanjaro2027";
 export const givebutterAccount = "226906";
-/** Givebutter campaign id for "Move4Impact- Kilimanjaro 2027", used by /api/campaign. */
+/** Givebutter campaign id for "Move4Impact- Kilimanjaro 2028", used by /api/campaign. */
 export const givebutterCampaignId = 590027;

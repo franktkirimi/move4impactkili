@@ -1,4 +1,4 @@
-import { givebutterCampaignId } from "../../campaign-data";
+import { givebutterCampaignId, givingUrl } from "../../campaign-data";
 import type { CampaignStats, LiveMember } from "../../campaign-stats";
 
 /**
@@ -47,7 +47,7 @@ async function loadStats(apiKey: string): Promise<CampaignStats> {
         raised: Number(member.raised ?? 0),
         goal: member.goal ?? null,
         donors: Number(member.donors ?? 0),
-        url: member.url || `https://givebutter.com/kilimanjaro2027`,
+        url: member.url || givingUrl,
       });
     }
     next = result.links?.next;

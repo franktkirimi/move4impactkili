@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { givebutterAccount, givingUrl } from "./campaign-data";
@@ -8,24 +9,13 @@ import { CampaignStats, useCampaignStats } from "./campaign-stats";
 import { saveInterest } from "./supabase";
 
 const nav = [
-  ["The Route", "/#route"],
-  ["Your Gift", "/#gift"],
-  ["The Team", "/#team"],
-  ["Challenge", "/#community"],
-  ["Partners", "/#partners"],
+  ["Our impact", "#why"],
+  ["The climb", "#route"],
+  ["Meet the team", "#team"],
+  ["Get involved", "#involved"],
 ] as const;
 
-export function Mark({ inverse = false }: { inverse?: boolean }) {
-  return (
-    <Link className={`mark ${inverse ? "mark--inverse" : ""}`} href="/" aria-label="Move4Impact Climb Kili home">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="mark__logo" src={inverse ? "/brand/m4i-logo-white.png" : "/brand/m4i-logo-orange.png"} alt="Move4Impact" width={640} height={240} />
-      <span className="mark__copy">CLIMB KILI<br />2027</span>
-    </Link>
-  );
-}
-
-export function SiteHeader({ onSupport, inverse = false }: { onSupport?: () => void; inverse?: boolean }) {
+export function SiteHeader({ onSupport }: { onSupport: () => void }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -36,14 +26,16 @@ export function SiteHeader({ onSupport, inverse = false }: { onSupport?: () => v
   }, [open]);
 
   return (
-    <header className={`site-header ${inverse ? "site-header--inverse" : ""}`}>
-      <Mark inverse={inverse} />
+    <header className="site-header site-header--inverse">
+      <Link className="mark" href="/" aria-label="Move4Impact Climb Kili home">
+        <Image className="mark__logo" src="/brand/m4i-logo-white.png" alt="Move4Impact" width={124} height={47} />
+      </Link>
       <nav className="desktop-nav" aria-label="Primary navigation">
-        {nav.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}
+        {nav.map(([label, href]) => <a href={`/${href}`} key={label}>{label}</a>)}
       </nav>
       <div className="header-actions">
         <button className="support-chip" type="button" onClick={onSupport}>
-          Support the climb <span aria-hidden="true">↗</span>
+          Donate <span aria-hidden="true">↗</span>
         </button>
         <button
           className="menu-toggle"
@@ -57,16 +49,16 @@ export function SiteHeader({ onSupport, inverse = false }: { onSupport?: () => v
       </div>
       {open && (
         <div className="mobile-menu">
-          <div className="mobile-menu__meta">MOVE4IMPACT · KILIMANJARO 2027</div>
+          <div className="mobile-menu__meta">MOVE4IMPACT · KILIMANJARO 2028</div>
           <nav aria-label="Mobile navigation">
             {nav.map(([label, href], index) => (
-              <Link href={href} key={label} onClick={() => setOpen(false)}>
+              <a href={`/${href}`} key={label} onClick={() => setOpen(false)}>
                 <span>0{index + 1}</span>{label}<b aria-hidden="true">↗</b>
-              </Link>
+              </a>
             ))}
           </nav>
-          <button className="button button--orange button--wide" type="button" onClick={() => { setOpen(false); onSupport?.(); }}>
-            Support the climb <span aria-hidden="true">↗</span>
+          <button className="button button--orange button--wide" type="button" onClick={() => { setOpen(false); onSupport(); }}>
+            Donate <span aria-hidden="true">↗</span>
           </button>
         </div>
       )}
@@ -92,8 +84,8 @@ export function DonationDrawer({ open, onClose, climber }: { open: boolean; onCl
       <button className="drawer-scrim" aria-label="Close donation panel" onClick={onClose} />
       <aside className="donation-drawer">
         <button className="drawer-close" type="button" aria-label="Close donation panel" onClick={onClose}>×</button>
-        <div className="eyebrow eyebrow--orange">MOVE US HIGHER</div>
-        <h2 id="donation-title">TURN A GIFT<br />INTO ALTITUDE.</h2>
+        <div className="eyebrow eyebrow--orange">EDEN MINISTRIES · ZIMBABWE</div>
+        <h2 id="donation-title">Support the climb</h2>
         <p>{climber ? `Support ${climber}’s personal climb.` : "Support the team’s US$1 million campaign."}</p>
         <DrawerTotal />
         <div className="donation-widget">
@@ -147,34 +139,17 @@ export function InterestForm({ kind = "campaign kit", cta }: { kind?: string; ct
   );
 }
 
+const footerLinks = [...nav, ["Your gift", "#gift"], ["Challenge", "#community"], ["Partners", "#partners"]];
+
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer__top">
-        <Link href="/" className="footer__logo" aria-label="Move4Impact home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/m4i-logo-white-motion.png" alt="Move4Impact" width={900} height={414} loading="lazy" />
-        </Link>
-        <div>
-          <p>Twenty athletes. One mountain.<br />Twelve new homes.</p>
-        </div>
-        <div className="footer__links">
-          <Link href="/#why">Why we climb</Link>
-          <Link href="/#route">The route</Link>
-          <Link href="/#gift">Your gift</Link>
-          <Link href="/#team">The team</Link>
-        </div>
-        <div className="footer__links">
-          <Link href="/#community">Start a challenge</Link>
-          <Link href="/#partners">Partner with us</Link>
-          <a href={givingUrl} target="_blank" rel="noopener noreferrer">Give on Givebutter ↗</a>
-        </div>
-      </div>
-      <div className="footer__bottom">
-        <span>© 2027 MOVE4IMPACT</span>
-        <span>SAFEGUARDING · PRIVACY · TRANSPARENCY</span>
-        <span>34.0837° S · 18.4232° E → 5,895 M</span>
-      </div>
+    <footer className="exp-footer">
+      <Link href="/"><Image src="/brand/m4i-logo-white.png" alt="Move4Impact home" width={124} height={47} /></Link>
+      <nav aria-label="Footer">
+        {footerLinks.map(([label, href]) => <a key={href} href={`/${href}`}>{label}</a>)}
+        <a href={givingUrl} target="_blank" rel="noopener noreferrer">Givebutter ↗</a>
+      </nav>
+      <span>© Move4Impact</span>
     </footer>
   );
 }
@@ -264,7 +239,7 @@ export function MobileGiveBar({ onSupport, hidden }: { onSupport: () => void; hi
 
   return (
     <div className={`mobile-give ${visible && !hidden ? "is-visible" : ""}`} aria-hidden={!visible || hidden}>
-      <div><span>CLIMB KILI 2027</span><b>12 homes · US$1M</b></div>
+      <div><span>CLIMB KILI · 14 FEB 2028</span><b>12 homes · US$1M</b></div>
       <button className="button button--orange" type="button" onClick={onSupport} tabIndex={visible && !hidden ? 0 : -1}>Give <span aria-hidden="true">↗</span></button>
     </div>
   );

@@ -25,7 +25,7 @@ type Card = {
 const accents = ["orange", "blue", "grey", "lime"];
 const VISIBLE = 8;
 const isPlaceholder = (text: string) => text.startsWith("[") || /publishing soon/i.test(text);
-const initials = (name: string) => name.split(/\s+/).filter((word) => /^[A-Za-z]/.test(word) && word !== "and").slice(0, 2).map((word) => word[0]).join("").toUpperCase();
+export const initials = (name: string) => name.split(/\s+/).filter((word) => /^[A-Za-z]/.test(word) && word !== "and").slice(0, 2).map((word) => word[0]).join("").toUpperCase();
 
 function buildCards(stats: CampaignStats | null): Card[] {
   if (!stats?.members.length) {
@@ -76,10 +76,10 @@ export default function TeamRoster({ stats }: { stats: CampaignStats | null }) {
   const teamRaised = stats?.members.reduce((sum, member) => sum + member.raised, 0) ?? 0;
 
   return (
-    <section className="team section-light" id="team">
+    <section className="team section-light" id="climbers">
       <div className="section-index">04 / MEET THE CLIMBERS</div>
       <div className="team__intro" data-reveal>
-        <div><p className="eyebrow">THE EXPEDITION TEAM</p><h2>TWENTY REASONS<br />TO <em>KEEP MOVING.</em></h2></div>
+        <div><p className="eyebrow">THE EXPEDITION TEAM</p><h2>Meet the fundraisers</h2></div>
         {live ? (
           <p>
             <span className="live-dot" aria-hidden="true" /> Live from Givebutter: {cards.length} climbers have raised <b>{formatUsd(teamRaised)}</b> through their personal pages. Back one directly — every gift counts toward the US$1M.

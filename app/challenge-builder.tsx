@@ -15,26 +15,30 @@ type Movement = (typeof movements)[number];
 
 const targets = [250, 500, 1000, 2500];
 
-const fontStack = '"Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
+const fontStack = '"Space Grotesk", "DM Sans", sans-serif';
 
 const loadLogo = () =>
   new Promise<HTMLImageElement | null>((resolve) => {
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = "/brand/m4i-logo-orange.png";
+    image.src = "/brand/m4i-logo-white.png";
   });
 
 /** Draws the 1080×1350 share card for social feeds and returns it as a PNG blob. */
 async function drawShareCard(movement: Movement, name: string, target: number): Promise<Blob | null> {
-  const logo = await loadLogo();
+  const [logo] = await Promise.all([
+    loadLogo(),
+    document.fonts.load('700 64px "Space Grotesk"'),
+    document.fonts.load('600 34px "DM Sans"'),
+  ]);
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1350;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  ctx.fillStyle = "#10110f";
+  ctx.fillStyle = "#071923";
   ctx.fillRect(0, 0, 1080, 1350);
   ctx.strokeStyle = "rgba(128,169,191,.22)";
   ctx.lineWidth = 2;
@@ -45,31 +49,31 @@ async function drawShareCard(movement: Movement, name: string, target: number): 
   }
   if (logo) ctx.drawImage(logo, 80, 70, 240, (240 * logo.height) / logo.width);
   ctx.fillStyle = "#fffdf7";
-  ctx.font = `800 26px ${fontStack}`;
-  ctx.fillText("CLIMB KILI 2027", logo ? 350 : 80, 126);
+  ctx.font = `700 26px ${fontStack}`;
+  ctx.fillText("CLIMB KILI · 14 FEB 2028", logo ? 350 : 80, 126);
 
-  ctx.fillStyle = "#ff5a1f";
-  ctx.font = `900 ${movement.distance >= 1000 ? 300 : 380}px ${fontStack}`;
-  ctx.fillText(movement.distance.toLocaleString("en-US"), 64, 620);
+  ctx.fillStyle = "#8de9f7";
+  ctx.font = `700 ${movement.distance >= 1000 ? 300 : 380}px ${fontStack}`;
+  ctx.fillText(movement.distance.toLocaleString("en-US"), 64, 620, 920);
   ctx.fillStyle = "#fffdf7";
-  ctx.font = `900 120px ${fontStack}`;
-  ctx.fillText(`${movement.unit} ${movement.verb}`, 76, 760);
+  ctx.font = `700 120px ${fontStack}`;
+  ctx.fillText(`${movement.unit} ${movement.verb}`, 76, 760, 920);
 
-  ctx.font = `900 64px ${fontStack}`;
-  ctx.fillText(`${(name || "MY").toUpperCase()}${name ? "’S" : ""} MOUNTAIN.`, 80, 900);
-  ctx.fillStyle = "#ff5a1f";
-  ctx.fillText("OUR MOVEMENT.", 80, 970);
+  ctx.font = `700 64px ${fontStack}`;
+  ctx.fillText(`${(name || "MY").toUpperCase()}${name ? "’S" : ""} MOUNTAIN.`, 80, 900, 920);
+  ctx.fillStyle = "#8de9f7";
+  ctx.fillText("OUR MOVEMENT.", 80, 970, 920);
 
   ctx.fillStyle = "rgba(255,253,247,.7)";
-  ctx.font = `600 34px Inter, "Helvetica Neue", Arial, sans-serif`;
-  if (target > 0) ctx.fillText(`Raising US$${target.toLocaleString("en-US")} toward 12 family-style homes in Zimbabwe.`, 80, 1060);
-  else ctx.fillText("Moving for 12 family-style homes in Zimbabwe.", 80, 1060);
+  ctx.font = `600 34px "DM Sans", sans-serif`;
+  if (target > 0) ctx.fillText(`Raising US$${target.toLocaleString("en-US")} toward 12 family-style homes in Zimbabwe.`, 80, 1060, 920);
+  else ctx.fillText("Moving for 12 family-style homes in Zimbabwe.", 80, 1060, 920);
 
-  ctx.fillStyle = "#ff5a1f";
+  ctx.fillStyle = "#8de9f7";
   ctx.fillRect(80, 1170, 920, 100);
-  ctx.fillStyle = "#10110f";
-  ctx.font = `900 40px ${fontStack}`;
-  ctx.fillText(`GIVE AT ${givingUrl.replace("https://", "").toUpperCase()}`, 110, 1235);
+  ctx.fillStyle = "#071923";
+  ctx.font = `700 40px ${fontStack}`;
+  ctx.fillText(`GIVE AT ${givingUrl.replace("https://", "").toUpperCase()}`, 110, 1235, 860);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }
@@ -132,7 +136,7 @@ export default function ChallengeBuilder() {
     <section className="community section-light" id="community">
       <div className="section-index">05 / MOVE YOUR MOUNTAIN</div>
       <div className="community__intro" data-reveal>
-        <div><p className="eyebrow">YOUR CHALLENGE. SHARED PURPOSE.</p><h2>NOT EVERY CLIMB<br />NEEDS A <em>SUMMIT.</em></h2></div>
+        <div><p className="eyebrow">YOUR CHALLENGE. SHARED PURPOSE.</p><h2>Create your challenge</h2></div>
         <p>Pick a challenge that asks something real of you, set a target and get a share card for your feed in seconds. Your friends give straight to the campaign.</p>
       </div>
 
@@ -179,7 +183,7 @@ export default function ChallengeBuilder() {
         <div className="studio__stage">
           <div className="share-card" aria-label="Share card preview">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <div className="share-card__top"><img src="/brand/m4i-logo-orange.png" alt="Move4Impact" width={640} height={242} /><span>CLIMB KILI 2027</span></div>
+            <div className="share-card__top"><img src="/brand/m4i-logo-white.png" alt="Move4Impact" width={640} height={242} /><span>CLIMB KILI · 14 FEB 2028</span></div>
             <strong key={movement.id}>{movement.distance.toLocaleString("en-US")}</strong>
             <b>{movement.unit} {movement.verb}</b>
             <p>{name.trim() ? `${name.trim().toUpperCase()}’S` : "MY"} MOUNTAIN.<br /><em>OUR MOVEMENT.</em></p>

@@ -29,9 +29,9 @@ test("server-renders the campaign home page", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>[^<]*Move4Impact[^<]*<\/title>/i);
-  assert.match(html, /<span>CLIMB A<\/span><span>MOUNTAIN\.<\/span>/);
-  assert.match(html, /BUILD A HOME\./);
-  assert.match(html, /class="campaign-site"/);
+  assert.match(html, /<h1>Kilimanjaro<br.*?2028<\/h1>/);
+  assert.match(html, /2028-02-14/);
+  assert.match(html, /class="expedition"/);
   assert.match(html, /id="route"/);
   assert.match(html, /id="gift"/);
   assert.match(html, /id="community"/);
@@ -44,7 +44,7 @@ test("home page metadata targets the campaign", async () => {
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   assert.match(
     html,
-    /<meta name="description" content="Twenty athletes\. One mountain\. Twelve new homes\./,
+    /<meta name="description" content="Join Move4Impact on Valentine’s Day, February 14, 2028/,
   );
   assert.doesNotMatch(html, /Your site is taking shape/);
   assert.doesNotMatch(html, /codex-preview/);

@@ -1,0 +1,424 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dmsans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/spacegrotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+.expedition {
+  --night: #071923;
+  --ice: #8de9f7;
+  --panel: #0f2936;
+  --pad: 5.4vw;
+  --sans: "DM Sans", Arial, sans-serif;
+  --display: var(--heading);
+  --obsidian: var(--night);
+  --orange: var(--ice);
+  --lime: var(--ice);
+  --blue: #9ac9dd;
+  --white: #f4fafc;
+  --glacier: #102b39;
+  --grey: #b5cdd9;
+  --line: #345161;
+  --heading: "Space Grotesk", var(--sans);
+  background: var(--night);
+  color: #f4fafc;
+  font: 18px/1.48 var(--sans);
+  overflow: clip;
+}
+.expedition :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.expedition button { cursor: pointer; }
+.exp-hero {
+  background:
+    linear-gradient(90deg, #061924e0, transparent 70%),
+    linear-gradient(#07192391, transparent 45%, var(--night)),
+    url("/climb-kili-hero.png") center / cover;
+}
+.exp-hero .site-header, .exp-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  height: 94px;
+  padding: 0 var(--pad);
+}
+.exp-hero .mark__logo { width: 124px; height: auto; }
+.exp-hero .desktop-nav, .exp-footer nav { gap: clamp(16px, 2.8vw, 40px); }
+.exp-hero .desktop-nav a, .exp-link {
+  font: 600 16px/1.5 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.exp-hero .desktop-nav a::after { background: var(--ice); }
+.exp-button, .exp-hero .support-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: fit-content;
+  min-height: 58px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ice);
+  color: var(--night);
+  font: 750 17px/1.2 var(--sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.exp-hero .support-chip { min-height: 45px; padding: 0 25px; font-size: 15px; }
+.exp-button span, .exp-hero .support-chip span { font: 24px/1 Arial; color: inherit; margin: 0; }
+.exp-button:hover, .exp-hero .support-chip:hover { background: white; }
+.exp-intro { padding: 110px var(--pad) 100px; position: relative; }
+.exp-label, .exp-location {
+  color: var(--ice);
+  text-transform: uppercase;
+  font: 14px/1.4 "Courier New", monospace;
+  letter-spacing: .08em;
+}
+.exp-label::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 12px 1px 4px;
+  background: var(--ice);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #8de9f724;
+}
+.exp-location { position: absolute; top: 42px; right: var(--pad); font-size: 12px; }
+.exp-intro h1 {
+  font: 600 clamp(64px, 7.65vw, 126px)/.97 var(--heading);
+  letter-spacing: -.045em;
+  margin: 28px 0;
+}
+.exp-description { max-width: min(450px, 42vw); font-size: 20px; }
+.exp-actions { display: flex; gap: 28px; align-items: center; margin-top: 32px; }
+.exp-link { display: inline-block; border-bottom: 1px solid; padding-bottom: 3px; }
+.exp-link:hover, .exp-person:hover, .exp-footer a:hover, .exp-faces:hover { color: var(--ice); }
+.exp-profile { position: absolute; width: 49%; right: 4%; bottom: 10%; font-family: var(--heading); }
+.exp-facts, .exp-row, .exp-faces, .exp-person h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.exp-facts {
+  background: var(--panel);
+  margin: 0 var(--pad);
+  padding: 36px 44px;
+  border: 1px solid #36515f;
+  border-radius: 14px;
+  gap: 4vw;
+}
+.exp-progress { flex: 1; font-size: 16px; }
+.exp-progress .exp-row { align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.exp-progress strong { font: 700 35px/1 var(--heading); letter-spacing: -.055em; }
+.exp-progress progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border: none;
+  margin-top: 16px;
+  border-radius: 8px;
+  background: #304854;
+  accent-color: var(--ice);
+}
+.exp-progress progress::-webkit-progress-bar { background: transparent; }
+.exp-progress progress::-webkit-progress-value { background: var(--ice); border-radius: 8px; }
+.exp-progress progress::-moz-progress-bar { background: var(--ice); border-radius: 8px; }
+.exp-initials { display: grid; place-items: center; background: #274958; color: var(--ice); font: 600 1em var(--heading); }
+.exp-faces :is(img, .exp-initials) { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--night); margin-left: -9px; }
+.exp-faces span:last-child { margin-left: 18px; }
+.exp-story, .exp-team, .exp-closing { padding: 84px var(--pad); }
+.exp-story {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7vw;
+  align-items: center;
+  border-bottom: 1px solid #304452;
+}
+.exp-story img, .exp-person :is(img, .exp-initials) { width: 100%; height: 436px; object-fit: cover; border-radius: 10px; }
+.exp-story h2, .exp-team h2, .exp-closing h2 {
+  font: 600 clamp(42px, 4.75vw, 76px)/1.02 var(--heading);
+  letter-spacing: -.045em;
+}
+.exp-story h2 { margin: 20px 0 22px; }
+.exp-story p { max-width: 520px; }
+.exp-story .exp-link { margin-top: 26px; }
+.exp-people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.exp-person :is(img, .exp-initials) { height: clamp(250px, 26.4vw, 440px); object-position: 50% 38%; }
+.exp-person h3 { font: 600 clamp(22px, 2.1vw, 32px)/1.2 var(--heading); letter-spacing: -.045em; margin-top: 16px; }
+.exp-person span, .exp-person p { color: var(--ice); }
+.exp-person p { margin: 6px 0 0; font-size: 16px; }
+.exp-person .exp-initials { font-size: clamp(24px, 5vw, 72px); }
+.exp-closing { text-align: center; background: var(--panel); }
+.exp-closing p { margin: 26px auto; max-width: 650px; }
+.exp-footer { font-size: 14px; }
+.exp-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(12px, 1.6vw, 26px); font-weight: 600; }
+.exp-footer { gap: 20px; }
+.exp-footer > span { white-space: nowrap; }
+.exp-tools > section:not(:target) { display: none; }
+.exp-tools > section:target { position: relative; }
+.expedition .mobile-give {
+  --orange: var(--ice);
+  background: var(--panel);
+  border-radius: 10px;
+}
+.expedition .mobile-give:not(.is-visible),
+.expedition:has(input:focus, textarea:focus, .mobile-menu) .mobile-give { display: none; }
+.expedition .mobile-give button span { color: var(--night); }
+.exp-hero .mobile-menu { overflow: auto; align-content: safe center; }
+.exp-tools .section-index { display: none; }
+.expedition .mobile-give button, .expedition .donation-submit, .exp-hero .mobile-menu button {
+  background: var(--ice);
+  color: var(--night);
+  border-radius: 7px;
+}
+.exp-hero .mobile-menu { background: var(--night); color: white; --orange: var(--ice); }
+
+@media (max-width: 960px) {
+  .exp-faces, .exp-location { display: none; }
+  .exp-hero .support-chip { display: none; }
+  .exp-hero .desktop-nav { display: none; }
+  .exp-hero .menu-toggle { display: block; border: none; }
+  .exp-footer { flex-wrap: wrap; height: auto; padding-block: 30px 100px; gap: 24px; }
+  .exp-footer nav { order: 3; width: 100%; flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .expedition { --pad: 22px; font-size: 16px; }
+  .exp-hero { background-image: linear-gradient(#07192374, #07192333 43%, var(--night)), url("/climb-kili-hero.png"); background-position: 66% center; }
+  .exp-hero .site-header { height: 70px; }
+  .exp-hero .mark__logo, .exp-footer img { width: 92px; }
+  .exp-intro { padding: 50px var(--pad) 16px; background: linear-gradient(#07192330, #07192340, transparent); }
+  .exp-label { font-size: clamp(9px, 2.82vw, 12px); letter-spacing: .06em; }
+  .exp-intro h1 { font-size: clamp(48px, 15.4vw, 80px); margin: 20px 0; }
+  .exp-description { font-size: 17px; max-width: 350px; text-shadow: 0 1px 6px var(--night); }
+  .exp-actions { gap: 20px; margin-top: 26px; flex-wrap: wrap; }
+  .exp-button { padding: 0 20px; gap: 14px; min-height: 50px; font-size: 14px; }
+  .exp-link { font-size: 14px; }
+  .exp-profile { position: static; margin: 34px auto 0; width: 100%; max-width: 490px; }
+  .exp-facts { margin: 0 16px; padding: 24px 18px; }
+  .exp-progress { font-size: 13px; }
+  .exp-progress strong { font-size: 24px; }
+  .exp-story, .exp-team, .exp-closing { padding: 48px var(--pad); }
+  .exp-story { display: flex; flex-direction: column-reverse; gap: 28px; align-items: stretch; }
+  .exp-story img { height: 230px; }
+  .exp-story h2 { margin: 16px 0; }
+  .exp-team .exp-row { display: block; }
+  .exp-team .exp-link { margin-top: 18px; }
+  .exp-people { grid-template-columns: 1fr; margin-top: 25px; }
+  .exp-person { display: flex; gap: 18px; align-items: center; }
+  .exp-person :is(img, .exp-initials) { width: 94px; height: 105px; }
+  .exp-person div { flex: 1; }
+  .exp-person h3 { margin: 0; font-size: 23px; }
+  .exp-closing p { margin: 18px auto; }
+}
+
+.exp-tools:has(:target) ~ .mobile-give { display: none; }
+
+/* Shared campaign surfaces and typography */
+.exp-tools > section, .route-site .route-section, .expedition .donation-drawer {
+  background: var(--night);
+  color: var(--white);
+  color-scheme: dark;
+}
+.exp-tools > section, .route-site .route-section {
+  padding-block: clamp(52px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+}
+.expedition :is(.exp-tools, .route-section, .route-cta, .donation-drawer) h2,
+.route-site :is(.route-hero, .athlete-hero__copy) h1 {
+  margin: 0;
+  font: 600 clamp(36px, 4.6vw, 72px)/1.05 var(--heading);
+  letter-spacing: -.045em;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.expedition .donation-drawer h2 { font-size: clamp(34px, 4vw, 48px); }
+.expedition :is(.eyebrow, .section-index) {
+  color: var(--ice);
+  font: 500 13px/1.5 "Courier New", monospace;
+  letter-spacing: .07em;
+}
+.expedition .eyebrow { margin-bottom: 18px; }
+.expedition .button, .expedition .climber-card__view {
+  font: 700 15px/1.3 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+  border-radius: 7px;
+  gap: 14px;
+}
+.expedition .button--orange, .expedition .button--dark,
+.expedition .climber-card__view {
+  background: var(--ice);
+  color: var(--night);
+  border-color: var(--ice);
+}
+.expedition :is(.button--orange, .button--dark, .climber-card__view) span { color: inherit; }
+.expedition .button--outline { color: var(--white); border-color: var(--line); }
+.expedition :is(.button, .climber-card__view):hover { color: var(--night); background: white; }
+.expedition :is(.button, .climber-card__view):focus-visible { outline: 3px solid var(--ice); }
+.expedition :is(input:not([type="range"]), textarea, select) { min-width: 0; border-radius: 7px; }
+.expedition :is(.partner-form, .studio) input { background: var(--night); color: var(--white); }
+.expedition :is(.partner-form, .studio) input::placeholder { color: var(--grey); }
+.exp-tools :is(.community__intro, .partners__intro, .team__intro, .gift__intro, .kili__top) {
+  gap: clamp(20px, 4vw, 64px);
+  align-items: center;
+}
+.exp-tools :is(.community__intro, .partners__intro, .team__intro, .gift__intro) > p {
+  color: var(--grey);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.exp-tools :is(.studio, .studio__join, .partner-enquiry, .partner-tier, .climber-card,
+  .team__join, .gift__panel, .gift__live, .kili__readout, .kili__chart) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--white);
+  min-width: 0;
+}
+.exp-tools :is(.studio, .partner-tiers, .climber-grid, .gift__panel) { margin-top: 40px; }
+.exp-tools :is(.studio__step legend, .partner-enquiry h3, .partner-tier h3, .climber-card__name) {
+  font-weight: 600;
+  text-transform: none;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.exp-tools :is(.studio__controls, .studio__step, .studio__field, .studio__join form, .partner-form, .partner-form label, .gift__controls, .gift__result) { min-width: 0; }
+.exp-tools .studio { overflow: hidden; }
+.exp-tools .studio__stage { background: radial-gradient(ellipse at center, #1b4c61, var(--night)); }
+.exp-tools .studio__step legend span { background: var(--ice); color: var(--night); }
+.exp-tools :is(.studio__move, .studio__chips button, .partner-form__tiers button, .gift__presets button, .gift__mode button) {
+  background: var(--night);
+  color: var(--white);
+  border-radius: 7px;
+  min-height: 44px;
+}
+.exp-tools .studio__move { padding: 18px; min-height: 150px; gap: 7px; }
+.exp-tools .studio__move strong { font: 600 clamp(28px, 3vw, 48px)/1 var(--heading); }
+.exp-tools .studio__move i { top: 10px; right: 10px; }
+.exp-tools :is(.studio__move, .studio__chips button, .partner-form__tiers button, .gift__presets button, .gift__mode button).active {
+  background: var(--ice);
+  border-color: var(--ice);
+  color: var(--night);
+}
+.exp-tools .studio__move:hover, .exp-tools .partner-tier:hover { border-color: var(--ice); }
+.exp-tools .studio__per b, .exp-tools .team__footer button { color: var(--ice); }
+.exp-tools :is(.studio__field small, .partner-form label span, .studio__caption) { font-size: 11px; color: var(--grey); }
+.exp-tools .share-card {
+  container-type: inline-size;
+  border-radius: 10px;
+  transform: none;
+  overflow-wrap: anywhere;
+}
+.exp-tools .share-card > strong { font-size: 34cqi; line-height: 1; }
+.exp-tools .share-card > b { font-size: 12cqi; }
+.exp-tools .share-card > p { font-size: 7cqi; line-height: 1.1; }
+.exp-tools .share-card__cta { font-size: 4cqi; letter-spacing: 0; padding: 10px 5px; text-align: center; }
+.exp-tools .partner-tiers { gap: 12px; border: none; }
+.exp-tools .partner-tier h3 { font-size: clamp(20px, 2.4vw, 36px); overflow-wrap: anywhere; }
+.exp-tools .partner-tier.active { border-color: var(--ice); background: #19465a; }
+.exp-tools .partner-tier small { font-size: 12px; }
+.exp-tools .climber-card { overflow: hidden; }
+.exp-tools .climber-card__visual > b { font-size: clamp(22px, 2vw, 32px); line-height: 1.04; text-transform: none; }
+.exp-tools .climber-card__share { border-radius: 7px; color: var(--ice); }
+.exp-tools .climber-card__share:hover { background: var(--night); }
+.exp-tools .climber-card__metrics b.is-pending { color: var(--grey); }
+.exp-tools .climber-card__progress::before { background: var(--line); }
+.exp-tools .gift__headline { grid-template-columns: 1fr; }
+.exp-tools .gift__headline strong { font-size: clamp(42px, 5vw, 86px); line-height: 1; }
+.exp-tools .gift__stats dd { font-size: clamp(16px, 1.45vw, 24px); overflow-wrap: anywhere; }
+.exp-tools .gift__amount input { font-size: clamp(36px, 4vw, 64px); }
+.exp-tools .kili__readout strong { font-size: clamp(60px, 7vw, 112px); line-height: 1; }
+.expedition .live-total--light, .expedition .live-total--light strong,
+.expedition .donation-live, .expedition .drawer-close { color: var(--white); }
+.expedition .live-total--light .live-total__bar { background: var(--line); }
+.expedition .drawer-close { background: var(--panel); border-color: var(--line); }
+
+/* Impact, apparel and athlete profiles */
+.route-site .exp-hero { background: var(--night); }
+.route-site .section-index { position: static; margin-bottom: 24px; }
+.route-site .route-hero { min-height: 600px; padding-block: 90px 120px; }
+.route-site .route-hero--impact {
+  background-image: linear-gradient(90deg, #071923f5, #07192391), url("/images/eden-homes-aerial.jpg");
+}
+.route-site .route-hero--apparel { background: var(--night); }
+.route-site .route-hero h1 { font-size: clamp(50px, 7vw, 112px); max-width: 11ch; }
+.route-site .route-hero > p:not(.eyebrow) { color: var(--white); max-width: min(45vw, 540px); font-size: 18px; }
+.route-site .route-hero__meta { font-size: 11px; }
+.route-site :is(.route-section--orange, .athlete-stats, .impact-model, .apparel-manifesto, .athlete-story) { background: var(--panel); }
+.route-site .athlete-hero { position: relative; min-height: 0; }
+.route-site .athlete-hero__copy { min-width: 0; padding-block: 80px 210px; }
+.route-site .athlete-hero__data strong { font-size: 24px; }
+.route-site .athlete-stats div { min-width: 0; }
+.route-site .athlete-stats strong { font-size: clamp(17px, 1.65vw, 27px); overflow-wrap: anywhere; line-height: 1.15; }
+.route-site .apparel-manifesto__line { font-size: clamp(26px, 3.4vw, 56px); line-height: 1.1; margin-bottom: 50px; }
+.route-site .kit-impact__grid > div:first-child span { font-size: clamp(64px, 10vw, 150px); }
+.route-site .placeholder-note { color: var(--grey) !important; }
+.route-site :is(.route-section h3, .journal-strip strong, .supporter-grid blockquote) {
+  font: 600 clamp(22px, 2vw, 34px)/1.15 var(--heading);
+  text-transform: none;
+  letter-spacing: -.03em;
+}
+.route-site :is(.route-grid, .principle-grid, .source-panel, .collection-item, .athlete-support, .reserve) > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .exp-tools .studio { margin-inline: 0; }
+  .exp-tools .studio__stage { order: 0; padding: 28px 16px; }
+  .exp-tools .studio__step { padding: 20px 14px; }
+  .exp-tools .studio__move { min-height: 110px; padding: 12px 8px; }
+  .exp-tools .studio__move i { top: auto; bottom: 8px; right: 8px; width: 20px; height: 20px; }
+  .exp-tools .studio__move strong { font-size: clamp(24px, 6.8vw, 36px); }
+  .exp-tools .studio__move b { font-size: 14px; }
+  .exp-tools .partner-tier { padding: 12px; }
+  .exp-tools .climber-card__view { font-size: 12px; padding: 0 8px; gap: 4px; white-space: normal; }
+  .exp-tools .climber-card__metrics b { font-size: 15px; }
+  .route-site .route-hero > p:not(.eyebrow) { max-width: 100%; }
+  .route-site .apparel-figure { opacity: .38; }
+  .route-site .athlete-hero__copy { padding-block: 42px 190px; }
+  .route-site .athlete-hero__data strong { font-size: 20px; }
+  .route-site .route-grid--intro { grid-template-columns: 1fr; }
+}
+.exp-tools .kili__readout dl { grid-template-columns: 1fr; }
+.exp-tools .kili__readout dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.exp-tools .kili__readout dd { font-size: clamp(16px, 1.6vw, 24px); text-align: right; }
+.exp-tools .kili__readout dd small { display: inline; margin-left: 5px; }
+.exp-tools .kili__readout dt, .exp-tools .kili__legend { color: var(--grey); }
+.exp-tools .kili__controls { padding: 16px; }
+.exp-tools .climber-card__visual { background: linear-gradient(155deg, #24566a, var(--night)); }
+.exp-tools .climber-card__visual > b { overflow-wrap: anywhere; }
+.exp-tools .studio__join input::placeholder { color: var(--grey); opacity: 1; }
+.exp-tools .studio__join label span { overflow: hidden; }
+.exp-tools .share-card > p { overflow-wrap: anywhere; }
+.expedition .mobile-menu nav a { font-weight: 600; text-transform: none; }
+.expedition .donation-live strong { font-size: clamp(28px, 6vw, 40px); }
+@media (max-width: 760px) {
+  .route-site .journal-strip { display: grid; grid-template-columns: 1fr; }
+  .route-site .journal-strip article { min-height: 0; }
+  .route-site .journal-strip strong { margin-top: 18px; }
+  .exp-tools .kili__readout dl div { flex-wrap: wrap; }
+  .exp-tools .kili__chart { margin-inline: 0; }
+  .exp-tools .studio__join { padding: 16px; }
+  .exp-tools .studio__join label { min-width: 0; }
+  .exp-tools .studio__join input { font-size: 16px; }
+  .exp-tools .team__join { padding: 16px; }
+}

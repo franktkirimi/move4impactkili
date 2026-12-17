@@ -1,4 +1,4 @@
-# Move4Impact: Climb Kili 2027 — Experience Blueprint
+# Move4Impact: Climb Kili 2028 — Experience Blueprint
 
 ## 1. Information architecture
 

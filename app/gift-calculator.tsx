@@ -40,7 +40,7 @@ export default function GiftCalculator({ stats }: { stats: CampaignStats | null 
       <div className="gift__intro" data-reveal>
         <div>
           <p className="eyebrow eyebrow--orange">GIFT IMPACT CALCULATOR</p>
-          <h2 id="gift-title">HOW HIGH<br />WILL YOU <em>TAKE US?</em></h2>
+          <h2 id="gift-title">How high will you take us?</h2>
         </div>
         <p>
           The whole campaign is one climb: US$1,000,000 carries the team 5,895 metres to the summit — about{" "}

@@ -33,9 +33,9 @@
 .kili__intro > p:last-child { max-width: 500px; margin: 30px 0 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.6; }
 .kili__readout { padding: 28px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
 .kili__zone-tag { display: inline-block; padding: 7px 10px; background: var(--blue); color: var(--obsidian); font-size: 10px; font-weight: 800; letter-spacing: .14em; transition: background .3s ease; }
-.kili__zone-tag[data-zone="cultivation"] { background: #c9b87a; }
-.kili__zone-tag[data-zone="rainforest"] { background: #6fbf86; }
-.kili__zone-tag[data-zone="moorland"] { background: #d7c46b; }
+.kili__zone-tag[data-zone="cultivation"] { background: #87b6c9; }
+.kili__zone-tag[data-zone="rainforest"] { background: #8fcfda; }
+.kili__zone-tag[data-zone="moorland"] { background: #9bdef2; }
 .kili__zone-tag[data-zone="alpine"] { background: var(--orange); }
 .kili__zone-tag[data-zone="arctic"] { background: var(--white); }
 .kili__readout > strong { display: block; margin: 16px 0 8px; font: 900 clamp(72px, 9vw, 140px)/.8 var(--display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
@@ -54,7 +54,7 @@
 .kili__band { opacity: .42; transition: opacity .35s ease; }
 .kili__band.active { opacity: 1; }
 .kili__ridge { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2; stroke-linejoin: round; }
-.kili__travelled { fill: none; stroke: var(--orange); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(255,90,31,.6)); }
+.kili__travelled { fill: none; stroke: var(--orange); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(141,233,247,.55)); }
 .kili__camp circle { fill: var(--obsidian); stroke: rgba(255,255,255,.6); stroke-width: 2; transition: fill .3s ease, stroke .3s ease; }
 .kili__camp.reached circle { fill: var(--orange); stroke: var(--white); }
 .kili__camp text { fill: rgba(255,255,255,.55); font: 800 11px var(--sans); letter-spacing: .12em; }

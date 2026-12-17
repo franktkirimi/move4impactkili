@@ -40,7 +40,7 @@ const xAtAltitude = (metres: number) => {
 const toPoints = (points: [number, number][]) => points.map(([x, a]) => `${x},${yFor(a).toFixed(1)}`).join(" ");
 const ridge = toPoints([...ascent, ...descent]);
 const area = `0,${BASE} ${ridge} ${WIDTH},${BASE}`;
-const zoneFills = ["#6b6440", "#2f7048", "#8a8248", "#9a6c4c", "#eef3f5"];
+const zoneFills = ["#204858", "#276078", "#33778e", "#548ea5", "#d3f6ff"];
 
 export default function KiliRoute({ raised }: { raised?: number }) {
   const [altitude, setAltitude] = useState(0);
@@ -108,7 +108,7 @@ export default function KiliRoute({ raised }: { raised?: number }) {
       <div className="kili__top">
         <div className="kili__intro" data-reveal>
           <p className="eyebrow eyebrow--blue">MOUNT KILIMANJARO · TANZANIA</p>
-          <h2 id="kili-title">FIVE CLIMATES.<br />ONE <em>ASCENT.</em></h2>
+          <h2 id="kili-title">Five climates. One ascent.</h2>
           <p>From farmland to glacier in a single expedition. Drag along the mountain to feel what the team carries at every altitude — and what it takes from all of us to get them there.</p>
         </div>
         <div className="kili__readout" aria-live="polite">

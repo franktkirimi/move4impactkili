@@ -3,22 +3,23 @@ import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import "./overhaul.css";
+import "./expedition.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const description = "A digital ascent turning every step, donation, story and purchase into visible progress toward twelve new family-style homes in Zimbabwe.";
+  const description = "Join Move4Impact on Valentine’s Day, February 14, 2028, for a Kilimanjaro climb to help fund 12 family-style homes for children in Zimbabwe.";
 
   return {
     metadataBase: new URL(origin),
     title: {
-      default: "Move4Impact · Climb Kili 2027",
+      default: "Move4Impact · Climb Kili 2028",
       template: "%s · Move4Impact",
     },
     description,
-    keywords: ["Move4Impact", "Climb Kili 2027", "Kilimanjaro", "Zimbabwe", "family-style homes", "fundraising"],
+    keywords: ["Move4Impact", "Climb Kili 2028", "Kilimanjaro", "Zimbabwe", "family-style homes", "fundraising"],
     icons: {
       icon: "/campaign-icon.png",
       shortcut: "/campaign-icon.png",
@@ -28,13 +29,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       type: "website",
       url: origin,
-      images: [{ url: `${origin}/og.png`, width: 1536, height: 1024, alt: "Move4Impact Climb Kili 2027 campaign" }],
+      images: [{ url: `${origin}/climb-kili-hero.png`, width: 1923, height: 817, alt: "Climbers approaching Kilimanjaro at sunrise" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "Climb a Mountain. Build a Home.",
       description,
-      images: [`${origin}/og.png`],
+      images: [`${origin}/climb-kili-hero.png`],
     },
   };
 }
